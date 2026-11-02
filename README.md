@@ -39,7 +39,7 @@ winget install -e --id Ollama.Ollama
 ollama pull gemma3:4b        # ~3.3 GB, one time
 ```
 
-**From source** (needs the .NET 8 SDK):
+**From source** (needs the .NET 10 SDK):
 ```powershell
 git clone https://github.com/GurminderKaur/Marigold.git
 cd Marigold\src\Marigold
@@ -70,7 +70,7 @@ Sample photo credits: [`samples/photos/CREDITS.md`](samples/photos/CREDITS.md).
 
 ## Built with
 
-[.NET 8](https://dotnet.microsoft.com) (ASP.NET Core minimal API) with **no third-party packages**, [Ollama](https://ollama.com), and [Gemma 3](https://ai.google.dev/gemma) (open weights, [Gemma Terms of Use](https://ai.google.dev/gemma/terms)). Swap the model with `--model`, e.g. `gemma3:12b` or `qwen2.5vl:7b`.
+[.NET 10](https://dotnet.microsoft.com) (ASP.NET Core minimal API) with **no third-party packages**, [Ollama](https://ollama.com), and [Gemma 3](https://ai.google.dev/gemma) (open weights, [Gemma Terms of Use](https://ai.google.dev/gemma/terms)). Swap the model with `--model`, e.g. `gemma3:12b` or `qwen2.5vl:7b`.
 
 **Limits:** a 4B model on a laptop without a graphics card is slow (expect tens of seconds per photo). Gemma describes what's visible and may misjudge the era. It never names people, and you can change any caption.
 

@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: 8.0.x }
+        with: { dotnet-version: 10.0.x }
       - name: Build
         run: dotnet build src/Marigold -c Release
       - name: Self-test (ghost check, photo handling, storage, ofrenda page)
@@ -50,7 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: 8.0.x }
+        with: { dotnet-version: 10.0.x }
       - name: Install Ollama and pull Gemma 3 (4B, vision)
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
