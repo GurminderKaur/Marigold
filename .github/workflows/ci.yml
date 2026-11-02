@@ -67,7 +67,7 @@ jobs:
         run: dotnet build src/Marigold -c Release
       - name: End-to-end in a browser with the real model
         run: |
-          (dotnet src/Marigold/bin/Release/net8.0/marigold.dll --no-browser --model "$MODEL" --data "$RUNNER_TEMP/app-data" > /tmp/marigold.log 2>&1 &)
+          (dotnet run --project src/Marigold -c Release --no-build -- --no-browser --model "$MODEL" --data "$RUNNER_TEMP/app-data" > /tmp/marigold.log 2>&1 &)
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:5180/api/status >/dev/null && break; sleep 1; done
           python3 samples/e2e.py http://127.0.0.1:5180 "$RUNNER_TEMP/photos" "$OUT"
       - name: Command-line ofrenda (same model, fresh data)
